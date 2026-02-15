@@ -1,9 +1,50 @@
 .image-uploader-cropper {
-    color: white;
-    background-color: #353535;
+    color: rgb(255, 255, 255);
+    background-color: #2b2b2b;
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: 20px;
-    padding: 2rem;
+    padding: 3rem;
+    // border-radius: 1rem;
+    // border: 1px solid #555;
+    // min-height: 700px;
+    // min-width: 700px;
+}
+
+.upload-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem 2rem;
+  background: #00ad5c;
+  color: white;
+  font-size: 1.4rem;
+  font-weight: 600;
+  width: 200px;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.upload-btn:hover {
+  background: rgba($color: #00ad5c, $alpha: 0.6);
+}
+
+.download-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #00ad5c;
+  padding: 1rem 2rem;
+  color: white;
+  font-weight: 600;
+  font-size: 1.4rem;
+  cursor: pointer;
+  transition: 0.2s ease;
+  text-decoration: none;
+  width: 200px;
+
+  &:hover {
+    color: rgba($color: #00ad5c, $alpha: 0.6);
+  }
 }

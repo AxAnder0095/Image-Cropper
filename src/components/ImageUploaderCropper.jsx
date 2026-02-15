@@ -24,7 +24,7 @@ export default function ImageUploaderCropper() {
         reader.readAsDataURL(file);
         reader.onload = () => {
             setImageSrc(reader.result);
-            setIsCropping(true);   // 👈 open cropper
+            setIsCropping(true);   //  open cropper when an image is selected
         };
     };
 
@@ -33,13 +33,23 @@ export default function ImageUploaderCropper() {
         const cropped = await getCroppedImg(imageSrc, croppedAreaPixels);
         setFinalImage(cropped);
 
-        setIsCropping(false);   // 👈 auto close cropper
+        setIsCropping(false);   //  close cropper after saving the cropped image
     };
 
 
     return (
         <div className="image-uploader-cropper" >
-            <input type="file" accept="image/*" onChange={onSelectFile} />
+            <input
+                id="file-upload"
+                type="file"
+                accept="image/*"
+                onChange={onSelectFile}
+                hidden
+            />
+
+            <label htmlFor="file-upload" className="upload-btn">
+                Upload Avatar
+            </label>
 
             {imageSrc && isCropping && (
                 <>
@@ -74,7 +84,7 @@ export default function ImageUploaderCropper() {
                     <img
                         src={finalImage}
                         alt="cropped"
-                        style={{ width: 150, height: 150, objectFit: "cover" }}
+                        style={{ width: 200, height: 200, objectFit: "cover" }}
                     />
                     <div />
                     <a
@@ -82,7 +92,7 @@ export default function ImageUploaderCropper() {
                         download="cropped-image"
                         rel="noopener noreferrer"
                         target="_blank"
-                        style={{ textDecoration: "none", padding: "1rem", backgroundColor: "#007bff", color: "white", borderRadius: "4px", display: "inline-block", marginTop: "1rem" }}
+                        className="download-btn"
                     >Save Image</a>
                 </>
             )}
